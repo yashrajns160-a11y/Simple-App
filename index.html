@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <div id="links">
+        <div><a href="index.html">Home</a></div>
+        <div><a href="applied.html">Applied Jobs</a></div>
+        <div><a href="bookmark.html">Bookmarks</a></div>
+    </div>
+    <form action="" id="form">
+        <h2>Enter your Application Details</h2>
+        <input type="text" id="name" placeholder="Enter Name">
+        <input type="email" id="email" placeholder="Enter email">
+        <select name="role" id="role">
+            <option value="FSD">FSD</option>
+            <option value="MSD">MSD</option>
+            <option value="Backend">Backend</option>
+            <option value="Frontend">Frontend</option>
+        </select>
+        <input id="salary" type="number" placeholder="Enter expected salary in lakhs per annum">
+        <input id="submit" type="submit" name="submit" value="Submit">
+    </form>
+</body>
+<script>
+    document.querySelector("form").addEventListener("submit", jobApply);
+    // let jobArr = [];  
+    // if else ki jagah niche wala concept use karege
+    let jobArr = JSON.parse(localStorage.getItem("jobList")) || [];
+    // empty if false-- (nothing is there) otherwise true--- (getitem) there is something
+
+    function jobApply(event) {
+        event.preventDefault();
+        let jobObj = {
+            personName: document.querySelector("#name").value,
+            personEmail: document.querySelector("#email").value,
+            personRole: document.querySelector("#role").value,
+            personSalary: document.querySelector("#salary").value
+        }
+        //validation
+        if (jobObj.personName == "" ||
+            jobObj.personEmail == "" ||
+            jobObj.personRole == "" ||
+            jobObj.personSalary == "") {
+            alert("Please fill all the input ")
+            return; // stop execution
+        }
+
+        jobArr.push(jobObj);
+        localStorage.setItem("jobList", JSON.stringify(jobArr));
+        emptyInput();
+    }
+
+    function emptyInput() { //on submit empty input
+        document.querySelector("#name").value = "";
+        document.querySelector("#email").value = "";
+        document.querySelector("#role").value = "FSD"; // reset to first option
+        document.querySelector("#salary").value = "";
+    }
+</script>
+
+</html>
